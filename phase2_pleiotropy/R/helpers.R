@@ -60,3 +60,13 @@ rg_table <- function(ld_out, trait_names, ref = 1) {
   rownames(out) <- NULL
   out
 }
+
+# Cross-trait LD score regression intercepts between trait `ref` and every other trait.
+# An intercept near 0 means no detectable sample overlap; positive values indicate shared participants.
+# (GenomicSEM stores them in the off-diagonal of ld_out$I; the standard errors appear in the console log.)
+cross_trait_intercepts <- function(ld_out, ref = 1) {
+  I <- ld_out$I
+  k <- ncol(I)
+  idx <- setdiff(seq_len(k), ref)
+  as.numeric(I[idx, ref])
+}
