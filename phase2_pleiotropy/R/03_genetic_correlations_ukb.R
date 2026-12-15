@@ -27,7 +27,13 @@ exposures <- list(
     file  = "phase2_pleiotropy/data/exposures/chronic_pain-bgen.stats.gz",
     cols  = c(SNP = "SNP", A1 = "ALLELE1", A2 = "ALLELE0", BETA = "BETA",
               P = "P_BOLT_LMM_INF", FRQ = "A1FREQ"),
-    n     = 387649)
+    n     = 387649),
+  BMI = list(
+    label = "Body mass index",
+    file  = "phase2_pleiotropy/data/exposures/Meta-analysis_Locke_et_al+UKBiobank_2018_UPDATED.txt.gz",
+    cols  = c(SNP = "SNP", A1 = "Tested_Allele", A2 = "Other_Allele", BETA = "BETA",
+              P = "P", N = "N", FRQ = "Freq_Tested_Allele_in_HRS"),
+    n     = NULL)
 )
 
 hm3_file <- list.files(ref_dir, pattern = "^w_hm3.*snplist$", recursive = TRUE, full.names = TRUE)[1]
