@@ -235,3 +235,4 @@ results/magma/fibro.genes.annot
 .Rhistory
 .RData
 .Rproj.user/
+!scripts/run_magma.sh

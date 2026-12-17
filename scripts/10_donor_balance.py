@@ -1,10 +1,8 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 5b: donor balance of every cell type, and enrichment results restricted to
-donor-balanced cell types.
+"""Donor balance of every cell type, and enrichment results restricted to
+donor balanced cell types.
 
 NOTE: the threshold was chosen after inspecting the significant clusters, so this is a
-post-hoc robustness check, not a pre-planned test. Report it as such.
+post-hoc robustness check, not a pre-planned test
 
 Run from the repo root:  python scripts/10_donor_balance.py [--threshold 0.6]
 

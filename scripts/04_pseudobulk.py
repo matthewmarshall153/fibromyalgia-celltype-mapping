@@ -1,16 +1,14 @@
-# -*- coding: utf-8 -*-
+"""Aggregate single-nucleus counts into one pseudobulk profile per subcluster.
 
-"""Phase 2b: aggregate single-nucleus counts into one pseudobulk profile per subcluster.
-
-Reads the raw-count .h5ad in backed mode, one chunk of cells at a time, so only a
+Reads the raw count .h5ad in backed mode, one chunk of cells at a time, so only a
 (subclusters x protein-coding genes) accumulator is ever held in memory.
 
-Usage (from the repo root):
+Usage from the repo root:
     python scripts/04_pseudobulk.py data/atlas/WHB-10Xv3-Nonneurons-raw.h5ad
     python scripts/04_pseudobulk.py data/atlas/WHB-10Xv3-Nonneurons-raw.h5ad --limit 100000   # quick test
 
 Output: data/atlas/<file stem>.pseudobulk.npz with
-    counts       (n_present_subclusters x n_genes) summed raw counts, protein-coding genes only
+    counts       (n_present_subclusters x n_genes) summed raw counts, protein coding genes only
     alias        cluster_alias of each row
     n_cells      cells contributing to each row
     total_counts all-gene UMI total of each row (for CPM later)

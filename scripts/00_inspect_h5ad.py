@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """Inspect an .h5ad without loading the expression matrix into memory.
 
 Usage: python scripts/00_inspect_h5ad.py data/atlas/WHB-10Xv3-Nonneurons-raw.h5ad

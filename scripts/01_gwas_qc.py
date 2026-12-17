@@ -1,8 +1,4 @@
-# -*- coding: utf-8 -*-
-
-
-#!/usr/bin/env python
-"""Phase 1: QC of the European-only fibromyalgia GWAS (GCST90838603).
+"""QC of the European-only fibromyalgia GWAS (GCST90838603).
 
 Run from the repo root:
     python scripts/01_gwas_qc.py [path/to/GCST90838603.tsv]
@@ -35,7 +31,7 @@ EXPECTED = ["chromosome", "base_pair_location", "effect_allele", "other_allele",
             "rsid", "n", "n_eff"]
 
 # Lead variants from Table 1 of Kerrebijn et al. 2026 (multi-ancestry analysis,
-# so expect similar but not identical numbers in the European-only file).
+# expect similar but not identical numbers in the European only file).
 LEADS = ["rs149109767", "rs9862795", "rs809955", "rs359243", "rs62100765",
          "rs6748639", "rs1788821"]
 
@@ -81,8 +77,8 @@ summary["n_eff_quantiles"] = {str(q): float(df["n_eff"].quantile(q)) for q in qs
 summary["n_quantiles"] = {str(q): float(df["n"].quantile(q)) for q in qs}
 
 # 4. Inflation 
-# lambda_GC is only a rough check for a polygenic trait at this sample size;
-# the LD score regression intercept is the proper measure (later phase).
+# lambda_GC is only a rough check for a polygenic trait at this sample size,
+# the LD score regression intercept is the proper measure (done later)
 chisq = stats.chi2.isf(df["p_value"].to_numpy(), 1)
 summary["lambda_gc"] = float(np.median(chisq) / stats.chi2.ppf(0.5, 1))
 
