@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 3a: prepare the fibromyalgia GWAS for MAGMA.
+"""Prepare the fibromyalgia GWAS for MAGMA.
 
 Matches GWAS variants to the reference panel (.bim) by chromosome + position + allele pair,
 so it works whatever ID style the panel uses, then writes MAGMA input files that use the
 panel's own variant IDs.
 
-Usage (from the repo root):
+from the repo root:
     python scripts/05_prepare_magma_input.py
 
 Outputs:

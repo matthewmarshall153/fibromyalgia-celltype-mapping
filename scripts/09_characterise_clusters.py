@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 5: profile the significant clusters: marker genes, donor and brain-region composition.
+""""Profile the significant clusters: marker genes, donor and brain region composition.
 
 Run from the repo root:  python scripts/09_characterise_clusters.py
 Optional: --labels CS202210140_137 CS202210140_164   (default: Bonferroni-significant clusters,

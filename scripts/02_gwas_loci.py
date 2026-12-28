@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 1b: list independent genome-wide significant loci."""
+"""List independent genome-wide significant loci."""
 import numpy as np
 import pandas as pd
 

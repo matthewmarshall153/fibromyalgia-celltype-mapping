@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 2c: combine the two pseudobulk files, roll up to cluster/supercluster level, and
-compute cell-type specificity (a gene's share of its total CPM across cell types).
+"""Combine the two pseudobulk files, roll up to cluster/supercluster level, and
+compute cell type specificity (a gene's share of its total CPM across cell types).
 
 Run from the repo root:  python scripts/06_specificity.py
 
@@ -101,4 +99,4 @@ for level in LEVELS:
             print(f"  {t}: " + ", ".join(f"{sym[j] or gene_ids[j]} ({spec[i, j]:.2f})" for j in top))
     del cpm, spec
 
-print(f"\nWrote specificity and cell-type tables to {out}/")
+print(f"\nWrote specificity and cell type tables to {out}/")

@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 2a: build a wide lookup table mapping every subcluster to its cluster,
+"""Build a wide lookup table mapping every subcluster to its cluster,
 supercluster and neurotransmitter annotation, with integrity checks.
 
 Run from the repo root:
@@ -47,7 +45,7 @@ print("Distinct terms per level:",
       {lvl: int(tax[f"{lvl}_label"].nunique()) for lvl in
        ["subcluster", "cluster", "supercluster"] if f"{lvl}_label" in tax})
 
-# Cross-check supercluster cell counts against the term table
+# Cross check supercluster cell counts against the term table
 sup_from_members = tax.groupby("supercluster_label")["n_cells"].sum()
 sup_terms = (terms[terms[SET] == "supercluster"].set_index("label")["number_of_cells"])
 diff = (sup_from_members - sup_terms).dropna()

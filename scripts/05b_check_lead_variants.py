@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """Check that the lead variants from the loci table survived the n_eff filter and
 matching.
 
@@ -24,8 +22,10 @@ out = loci.merge(gw, on=["chromosome", "base_pair_location", "effect_allele"], h
 out["found_in_cleaned_gwas"] = out["n_eff"].notna()
 out["passes_n_eff_filter"] = out["n_eff"] >= thresh
 
-# Positions present in the MAGMA input (position-level check, alleles not compared)
-snploc = pd.read_csv("data/gwas/magma_input.snploc", sep="\t", usecols=["CHR", "BP"])
+# Positions present in the MAGMA input (position level check, alleles not compared)
+snploc = pd.read_csv("data/gwas/magma_input.snploc", sep="\t", header=None,
+                     names=["SNP", "CHR", "BP"], usecols=["CHR", "BP"], dtype=str)
+snploc = snploc[pd.to_numeric(snploc["CHR"], errors="coerce").notna()]  
 present = set(zip(snploc["CHR"].astype(int), snploc["BP"].astype(int)))
 chr_num = out["chromosome"].replace({"X": "23"}).astype(int)
 out["position_in_magma_input"] = [(c, int(p)) in present

@@ -1,7 +1,5 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 6a: add a 'pan_neuronal' gene property to the MAGMA covariate files, so that
-cell-type enrichment can be conditioned on general neuronal expression.
+"""Add a 'pan_neuronal' gene property to the MAGMA covariate files, so that
+cell type enrichment can be conditioned on general neuronal expression.
 
     pan_neuronal = CPM in all neuronal nuclei / (CPM in neuronal + CPM in non-neuronal nuclei)
 

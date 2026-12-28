@@ -1,14 +1,22 @@
-# -*- coding: utf-8 -*-
-
-"""Sanity check of the specificity matrix: where do well-known marker genes rank, and how
+"""Sanity check of the specificity matrix: where do well known marker genes rank, and how
 many subclusters are too small to trust?
 
 Run from the repo root:  python scripts/06b_marker_check.py
 """
 import pandas as pd
 
-# Marker genes (from memory, so treat disagreements as questions, not proof) and the
-# supercluster each is expected to be most specific to.
+
+# Marker genes and the supercluster each is expected to be most specific to
+# Used only as a sanity check that the specificity scores behave sensibly, not a validation of the atlas
+# Sources (cell type assignments are from mouse datasets, except the atlas taxonomy):
+#   Astrocyte, oligodendrocyte: Zhang et al. 2014, J Neurosci 34(36):11929-11947
+#   Medium spiny neuron:        Gokce et al. 2016, Cell Rep 16(4):1126-1137; Saunders et al. 2018, Cell 174(4):1015-1030
+#   Dentate gyrus (PROX1):      Lavado & Oliver 2007, Dev Dyn 236(2):518-524
+#   Microglia (CSF1R):          Hume et al. 2019, J Leukoc Biol (CSF1R deficiencies review)
+#   Supercluster definitions:   Siletti et al. 2023, Science 382(6667):eadd7046
+# Caveats: DRD2 marks indirect pathway MSNs only (PPP1R1B is the pan-MSN marker);
+# PROX1 is also expressed outside the dentate gyrus.
+
 MARKERS = {
     "PROX1": "Hippocampal dentate gyrus",
     "AQP4": "Astrocyte",

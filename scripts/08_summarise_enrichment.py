@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 4: annotate MAGMA enrichment results, add multiple-testing correction, draw figures.
+"""Annotate MAGMA enrichment results, add multiple-testing correction, draw figures.
 
 Run from the repo root:  python scripts/08_summarise_enrichment.py [--tag _noChr3]
 

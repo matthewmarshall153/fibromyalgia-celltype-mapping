@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 6b: compare cell-type enrichment before and after conditioning on pan-neuronal expression.
+"""Compare cell type enrichment before and after conditioning on pan-neuronal expression.
 
 Run from the repo root:  python scripts/12_summarise_conditional.py
 Reads  results/magma/enrich_covar_{supercluster,cluster}_cond.gsa.out,

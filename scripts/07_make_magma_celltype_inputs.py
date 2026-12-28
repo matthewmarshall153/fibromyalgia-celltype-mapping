@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
-
-"""Phase 3b: turn specificity matrices into MAGMA inputs.
+"""Turn specificity matrices into MAGMA inputs.
 
 For each level it writes, into data/atlas/magma/:
     covar_{level}.txt         gene-property file for --gene-covar (header; first column = gene ID)
