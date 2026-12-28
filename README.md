@@ -68,7 +68,7 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 - The atlas has effectively three donors (a fourth contributes 2% of nuclei), and sampling is confounded with brain region.
 - The atlas is brain only. It has no enteric or peripheral sensory neurons, so the paper's second strongest signal (enteric neurons) cannot be tested.
 - European only GWAS; case status is defined by ICD code.
-- Only the continuous-specificity method reaches Bonferroni significance, and the gene-set method is sensitive to the top gene fraction.
+- At the default 10% gene-set fraction, only the continuous-specificity method reaches Bonferroni significance, and the gene-set method is sensitive to the top gene fraction.
 - Several choices were made after viewing results (the donor-balance threshold; reading the top-fraction checks). These are labelled as post-hoc robustness checks in the scripts and are not confirmatory tests.
 - The reference panel includes 633 samples, probably including related individuals, which can slightly distort LD estimates.
 - Results from MAGMA and LDSC-SEG (the paper's method) are not directly comparable.
@@ -77,7 +77,7 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 
 This analysis localizes the fibromyalgia signal to neuronal cell types, which points to central nervous system biology. It cannot say *what that signal is shared with*. The source GWAS reports strong genetic correlations with pain, psychiatric and gastrointestinal traits, and raises that the overlap reflects a shared central vulnerability or effects that arrive secondarily through comorbidities such as obesity.
 
-A second [phase](phase2_pleiotropy/README.md) takes that question on using public summary statistics: genetic correlations with the traits the paper reports plus multisite chronic pain and BMI, then Mendelian randomization in both directions and multivariable Mendelian randomization. In brief, fibromyalgia's overlap with pain, mood and sleep traits runs in both directions, which fits shared genetic liability better than one way causation, and BMI's association does not survive conditioning on multisite chronic pain.
+A second [phase](phase2_pleiotropy/README.md) takes that question on using public summary statistics: genetic correlations with the traits the paper reports plus multisite chronic pain and BMI, then Mendelian randomization in both directions and multivariable Mendelian randomization. In brief, Mendelian randomization signals between fibromyalgia and pain, mood and sleep traits run in both directions, which fits shared genetic liability better than one way causation, and BMI's association does not survive conditioning on multisite chronic pain.
 
 ## Reproducing
 
