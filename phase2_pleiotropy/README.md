@@ -14,7 +14,7 @@ Everything here is computed from public GWAS summary statistics, in R.
 
 ## Why this design
 
-MR is easy to run and easy to over interpret. The choices below were made to try to keep the analysis honest:
+MR is relatively easy to run but can be easy to over interpret. The choices below were made to try to keep the analysis honest:
 
 1.  **No sample overlap.** The source GWAS provides leave-one-cohort-out versions of the fibromyalgia results. Each exposure is paired with the version that removes the cohort it shares participants with (UK Biobank for BMI, pain and insomnia; FinnGen for FinnGen depression). The cohort identity of each file was inferred from sample-size arithmetic. LD score regression cross-trait intercepts are reported as an empirical overlap check (all about 0 except BMI, 0.020, SE 0.009).
 2.  **A frozen plan.** [`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) (v1.0) fixed the data sources, the instrument rules, the estimators, the multiple-testing threshold and the decision rule before any MR was run (commit `a21abd9`, tag `plan-v1`). That commit was pushed to GitHub only after the analysis, so the timing rests on the local git history rather than an independent timestamp. Anything decided afterwards is listed under "Deviations and clarifications" in the plan, with the point at which it was decided.
@@ -103,7 +103,7 @@ Notes: heterogeneity is large for every exposure (BMI Q = 1453 on 673 df), which
 
 ![Reverse MR](figures/fig2_reverse_mr.png)
 
-Associations run in both directions for pain, insomnia and depression. That pattern is what shared genetic liability looks like, and it is why I do not read the forward results as one-way causal effects.
+Associations run in both directions for pain, insomnia and depression. That pattern is what shared genetic liability looks like, and it is why I do not read the forward results as one way causal effects.
 
 ### 5. Multivariable MR
 
@@ -126,13 +126,13 @@ Conditional F-statistics: BMI 11.7, pain 3.1, insomnia 2.3.
 
 ## Limitations
 
-- Heterogeneity is significant for every forward exposure, which suggests pleiotropy; random-effects IVW is used, and pleiotropy-robust estimators are reported next to it, but they are less powerful.
+- Heterogeneity is significant for every forward exposure, which suggests pleiotropy; random effects IVW is used, and pleiotropy-robust estimators are reported next to it, but they are less powerful.
 - Weak conditional instruments (F 3.1 and 2.3) in the multivariable model; the covariance between exposure estimates is set to 0, which is approximate because BMI and the pain GWAS share UK Biobank participants.
 - Residual overlap: BMI's overlap intercept (0.020, SE 0.009) hints at a little remaining overlap with the leave-UK-Biobank-out file.
 - Multisite pain is close to the outcome phenotype, so conditioning on it can absorb fibromyalgia relevant signal.
 - Fibromyalgia is ICD-coded in the contributing cohorts, and all analyses are European ancestry only.
 - Steiger counts are approximate (see Methods), so that test is supportive only.
-- Clumping used a 503-person reference panel; sampling noise alone gives r2 around 0.002, so r2 \< 0.001 prunes aggressively. This costs some power.
+- Clumping used a 503 person reference panel; sampling noise alone gives r2 around 0.002, so r2 \< 0.001 prunes aggressively. This costs some power.
 - FinnGen depression's LD score regression intercept is 1.12, a bit high but common in very large case control GWAS; its instruments are genome-wide significant, so this does not change the MR.
 - Multisite pain heritability in my import was 7.4% against 10.2% in the paper; the cause is unresolved. A sensitivity run with the non-infinitesimal P value gave the same numbers. It affects neither the genetic correlation (scale-invariant) nor MR.
 - Four instruments for BMI reverse MR had no proxy at r2 \>= 0.8 and were treated as missing.
