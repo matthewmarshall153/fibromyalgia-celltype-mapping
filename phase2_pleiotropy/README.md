@@ -171,7 +171,7 @@ The plan was frozen before MR (tag `plan-v1`). Changes after that, each written 
 - Watanabe et al. *Nat Genet* (2022): insomnia.
 - Wray et al. *Nat Genet* (2018) and Howard et al. *Nat Neurosci* (2019): PGC depression.
 - FinnGen release R13.
-- Bulik-Sullivan et al. *Nat Genet* (2015): LD score regression; Grotzinger et al. *Nat Hum Behav* (2019): GenomicSEM.
+- Bulik-Sullivan et al. Nat Genet 47:291-295 and 47:1236-1241 (2015): LD score regression and genetic correlations.
 - Hemani et al. *eLife* (2018): TwoSampleMR; Hemani, Tilling and Davey Smith *PLoS Genet* (2017): Steiger.
 - Sanderson, Spiller and Bowden *Stat Med* (2021): conditional F-statistics for multivariable MR.
 - Chang et al. *GigaScience* (2015): PLINK 1.9.
