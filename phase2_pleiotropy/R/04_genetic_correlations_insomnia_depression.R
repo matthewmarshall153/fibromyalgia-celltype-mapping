@@ -1,4 +1,4 @@
-# Phase 2, milestone 5: genetic correlations for insomnia (UK Biobank) and depression (PGC, no UKB/23andMe).
+# Genetic correlations for insomnia (UK Biobank) and depression (PGC, no UKB/23andMe).
 # Run from the project root, after scripts 01-03.
 #
 # Pairings (fibromyalgia file that shares no participants with the exposure GWAS):
@@ -6,9 +6,9 @@
 #   depression -> GCST90838610 (leave-deCODE-out; deCODE is the cohort the PGC MDD analysis and the
 #                                fibromyalgia GWAS are expected to share -- the cross-trait intercept checks it)
 #
-# Each exposure is also correlated with the matching FinnGen endpoint from milestone 2. These two GWASs
+# Each exposure is also correlated with the matching FinnGen endpoint. These two GWASs
 # share no participants, so a strongly positive correlation confirms the effect allele was read correctly
-# (a reversed allele would give a negative or near-zero correlation).
+# (a reversed allele would give a negative or near zero correlation).
 
 source("phase2_pleiotropy/R/helpers.R")
 suppressPackageStartupMessages(library(GenomicSEM))
@@ -90,7 +90,7 @@ for (g in names(groups)) {
   all_res[[g]] <- res
 
   rg_val <- ld_out$S_Stand[2, 3:k]
-  cat(sprintf("\n[%s] IMPORT CHECK: correlation of %s with %s = %.3f (should be strongly positive; a value near 0 or negative means the effect allele is reversed)\n",
+  cat(sprintf("\n[%s] Import check: correlation of %s with %s = %.3f (should be strongly positive; a value near 0 or negative means the effect allele is reversed)\n",
               g, gr$exposure$name, paste(val, collapse = ", "), rg_val[1]))
 }
 out <- do.call(rbind, all_res)

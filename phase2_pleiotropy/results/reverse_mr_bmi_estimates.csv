@@ -1,0 +1,5 @@
+"id.exposure","id.outcome","outcome","exposure","method","nsnp","b","se","pval"
+"FM","BMI","Body mass index","Fibromyalgia","Inverse variance weighted",8,0.0953348423522752,0.0713156793058887,0.181287735746247
+"FM","BMI","Body mass index","Fibromyalgia","MR Egger",8,-0.847008327851373,0.2215829033241,0.00873484304480284
+"FM","BMI","Body mass index","Fibromyalgia","Weighted median",8,0.0774579367237911,0.0247937367324734,0.00178354139733781
+"FM","BMI","Body mass index","Fibromyalgia","Weighted mode",8,0.0708630671079643,0.027118227596817,0.0347554431977998

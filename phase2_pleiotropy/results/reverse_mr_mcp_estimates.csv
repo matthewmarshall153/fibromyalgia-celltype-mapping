@@ -1,0 +1,5 @@
+"id.exposure","id.outcome","outcome","exposure","method","nsnp","b","se","pval"
+"FM","MCP","Multisite chronic pain","Fibromyalgia","Inverse variance weighted",11,0.195633487056025,0.0344134067155791,1.30962437133259e-08
+"FM","MCP","Multisite chronic pain","Fibromyalgia","MR Egger",11,0.0353067273307537,0.163211030152477,0.833557608020068
+"FM","MCP","Multisite chronic pain","Fibromyalgia","Weighted median",11,0.179605718282537,0.0295377727104717,1.19775688649106e-09
+"FM","MCP","Multisite chronic pain","Fibromyalgia","Weighted mode",11,0.188181602982266,0.0611630290519765,0.0117059062281596

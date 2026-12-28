@@ -1,10 +1,10 @@
-# Phase 2, milestone 6a: list the genome-wide-significant candidate SNPs of each LD-clumped exposure.
+# List the genome-wide-significant candidate SNPs of each LD-clumped exposure.
 # Run from the project root. Writes, per exposure, a SNP/P file for PLINK and the full candidate table.
-# Then run clump_exposures.sh in WSL (milestone 6b) and 06b_instruments_collect.R (milestone 6c).
+# Then run clump_exposures.sh in WSL and 05b_instruments_collect.R.
 #
 # Exposures here are those whose instruments are chosen by LD clumping: multisite chronic pain, insomnia, depression.
-# (BMI uses the published independent SNP list; see 04_mr_bmi.R.)
-# Column mappings were read from each file's header / README; see 03 and 05 for the sources.
+# (BMI uses the published independent SNP list; see 06_mr_bmi.R.)
+# Column mappings were read from each file's header / README; see 03 and 04 for the sources.
 
 source("phase2_pleiotropy/R/helpers.R")
 

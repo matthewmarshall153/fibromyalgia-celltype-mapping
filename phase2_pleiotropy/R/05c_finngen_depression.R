@@ -1,13 +1,13 @@
-# Phase 2, milestone 6c: evaluate FinnGen R13 depression (F5_DEPRESSIO) as an MR exposure under the SAME
+# Evaluate FinnGen R13 depression (F5_DEPRESSIO) as an MR exposure under the SAME
 # instrument rule as the other exposures (at least 10 independent genome-wide-significant instruments).
 # Reason: the PGC depression source gave only 2 independent loci and failed the rule.
-# Only exposure data are used here, never fibromyalgia results.
+# Only exposure data are used here
 # Pairing if accepted: GCST90838609 (European, leave-FinnGen-out), which shares no participants with FinnGen.
 #
 # Two stages. Set STAGE before sourcing:
-#   STAGE <- "prepare"; source("phase2_pleiotropy/R/06c_finngen_depression.R")   # lists candidates, prints the PLINK command
+#   STAGE <- "prepare"; source("phase2_pleiotropy/R/05c_finngen_depression.R")   lists candidates, prints the PLINK command
 #   (run the printed PLINK command in WSL)
-#   STAGE <- "collect"; source("phase2_pleiotropy/R/06c_finngen_depression.R")   # collects instruments, applies the rule
+#   STAGE <- "collect"; source("phase2_pleiotropy/R/05c_finngen_depression.R")   collects instruments, applies the rule
 
 if (!exists("STAGE") || !STAGE %in% c("prepare", "collect")) stop('Set STAGE <- "prepare" or STAGE <- "collect" first.')
 source("phase2_pleiotropy/R/helpers.R")
@@ -27,7 +27,7 @@ if (STAGE == "prepare") {
     n_value = round(neff_cc(61203, 432672)), first_rsid = TRUE)
   fwrite(cand[, .(SNP, P)], file.path(clump_dir, "FGD_for_clump.txt"), sep = "\t")
   fwrite(cand, cand_f)
-  message(sprintf("FinnGen depression: %s candidate SNPs (P < 5e-8, single-base)", format(nrow(cand), big.mark = ",")))
+  message(sprintf("FinnGen depression: %s candidate SNPs (P < 5e-8, single base)", format(nrow(cand), big.mark = ",")))
   wsl <- function(p) { q <- gsub("\\\\", "/", normalizePath(p)); paste0("/mnt/", tolower(substr(q, 1, 1)), substring(q, 3)) }
   cat("\nNext, run this in WSL (one line):\n\n")
   cat(sprintf(paste0("cd %s && plink1.9 --bfile ~/ref_eur_rs/g1000_eur --clump FGD_for_clump.txt --clump-p1 5e-8 ",
@@ -45,5 +45,5 @@ if (STAGE == "collect") {
                     meets_min_10 = out$counts[["strong_F"]] >= 10)
   write.csv(tab, file.path(res_dir, "instrument_counts_finngen_depression.csv"), row.names = FALSE)
   print(tab)
-  cat("\nAcceptance criterion (plan): at least 10 independent genome-wide-significant instruments with F >= 10.\n")
+  cat("\nAcceptance criterion: at least 10 independent genome-wide-significant instruments with F >= 10.\n")
 }

@@ -1,11 +1,11 @@
-# Phase 2, milestone 3: genetic correlations between fibromyalgia and UK-Biobank-derived exposures.
-# Run from the project root. Needs milestone 1 first (it downloads the LD scores).
+# Genetic correlations between fibromyalgia and UK-Biobank-derived exposures.
+# Run from the project root.
 #
 # Fibromyalgia file: GCST90838615 (European, leave-UK-Biobank-out), so the fibromyalgia GWAS and the
-# UK Biobank exposures share no participants. The LD score cross-trait intercept below is the
+# UK Biobank exposures share no participants. The LD score cross trait intercept below is the
 # empirical check of that.
 #
-# To add an exposure (e.g. BMI, insomnia) add one entry to `exposures`; nothing else needs changing.
+# To add an exposure (like BMI, insomnia) add one entry to `exposures`; nothing else needs changing.
 # Only add an exposure after checking its source: file, column names, effect allele, sample size,
 # and which cohorts it shares with the fibromyalgia GWAS.
 
@@ -41,7 +41,7 @@ if (is.na(hm3_file)) stop("Run 01_fibro_h2.R first (it downloads the LD scores a
 ld_dir   <- paste0(dirname(normalizePath(hm3_file)), "/")
 hm3_snps <- fread(hm3_file)$SNP
 
-# ---- 1. Prepare every file (HapMap3 SNPs only) ------------------------------------------------
+# 1. Prepare every file (HapMap3 SNPs only)
 if (!file.exists(fibro_in)) stop("Missing ", fibro_in, " (the leave-UK-Biobank-out file; download and check its md5 first).")
 fm_prep <- file.path(munge_dir, "FM_LUKBO_prepared.txt")
 if (!file.exists(fm_prep)) {
@@ -62,7 +62,7 @@ for (code in names(exposures)) {
   prepped[code] <- dst
 }
 
-# ---- 2. munge ----------------------------------------------------------------------------------------
+# 2. munge
 trait_names <- names(prepped)
 old_wd <- setwd(munge_dir)
 tryCatch(
@@ -71,7 +71,7 @@ tryCatch(
   finally = setwd(old_wd))
 sumstats <- normalizePath(file.path(munge_dir, paste0(trait_names, ".sumstats.gz")))
 
-# ---- 3. LD score regression -----------------------------------------------------------------------
+# 3. LD score regression 
 k <- length(trait_names)
 ld_out <- ldsc(traits = sumstats, sample.prev = rep(NA, k), population.prev = rep(NA, k),
                ld = ld_dir, wld = ld_dir, trait.names = trait_names, stand = TRUE)
@@ -84,7 +84,7 @@ res$significant <- res$p < res$bonferroni_threshold
 write.csv(res, file.path(res_dir, "genetic_correlations_ukb.csv"), row.names = FALSE)
 print(res[, c("label", "rg", "se", "p", "cross_trait_intercept", "h2_trait")], digits = 3)
 
-# ---- 4. built-in checks ---------------------------------------------------------------------------------
+# 4. built in checks 
 mcp <- res[res$trait == "MCP", ]
 cat(sprintf(paste0("\nChecks against the published multisite chronic pain GWAS (Johnston et al. 2019):\n",
   "  SNP heritability: this run %.1f%%, paper 10.2%%\n",

@@ -1,11 +1,11 @@
-# Phase 2, milestone 3b: SENSITIVITY check for the multisite chronic pain import.
+# Sensitivity check for the multisite chronic pain import.
 # Run from the project root, after 03_genetic_correlations_ukb.R.
 #
 # Why: the pre-specified analysis uses BOLT-LMM's infinitesimal-model P value (P_BOLT_LMM_INF) with BETA.
 # That run gave SNP heritability 7.4% against the paper's 10.2%. This script repeats the analysis with the
 # non-infinitesimal P value (P_BOLT_LMM) to see whether the choice of statistic explains the gap and whether
-# the fibromyalgia correlation changes. It is reported as a sensitivity analysis; the pre-specified
-# infinitesimal-model result stays primary.
+# the fibromyalgia correlation changes. This is a sensitivity analysis, the pre-specified
+# infinitesimal-model result stays primary
 
 source("phase2_pleiotropy/R/helpers.R")
 suppressPackageStartupMessages(library(GenomicSEM))

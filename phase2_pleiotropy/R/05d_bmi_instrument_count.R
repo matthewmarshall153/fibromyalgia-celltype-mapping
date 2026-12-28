@@ -1,5 +1,5 @@
-# Phase 2, milestone 6d: count the BMI instruments against the plan's acceptance rule.
-# Exposure data only; no fibromyalgia data and no MR. Run from the project root.
+# Count the BMI instruments against the plan's acceptance rule.
+# Exposure data only, no fibromyalgia data and no MR. Run from the project root.
 source("phase2_pleiotropy/R/helpers.R")
 
 exp_dir <- "phase2_pleiotropy/data/exposures"
@@ -18,4 +18,4 @@ tab <- data.frame(exposure = "BMI (COJO list)", listed = inst$counts[["listed"]]
 dir.create("phase2_pleiotropy/results", showWarnings = FALSE)
 write.csv(tab, "phase2_pleiotropy/results/instrument_counts_bmi.csv", row.names = FALSE)
 print(tab)
-cat("\nAcceptance criterion (plan): at least 10 independent genome-wide-significant instruments with F >= 10.\n")
+cat("\nAcceptance criterion: at least 10 independent genome-wide-significant instruments with F >= 10.\n")

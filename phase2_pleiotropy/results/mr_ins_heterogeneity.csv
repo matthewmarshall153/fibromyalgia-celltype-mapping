@@ -1,0 +1,3 @@
+"id.exposure","id.outcome","outcome","exposure","method","Q","Q_df","Q_pval"
+"INS","FM","Fibromyalgia (leave-UKB-out)","Insomnia","MR Egger",60.8960898849696,11,6.31732087797495e-09
+"INS","FM","Fibromyalgia (leave-UKB-out)","Insomnia","Inverse variance weighted",64.0807464164638,12,4.02996836140985e-09

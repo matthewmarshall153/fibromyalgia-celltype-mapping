@@ -1,4 +1,4 @@
-# Phase 2, milestone 6c: collect the clumped instruments and apply the plan's source acceptance criterion
+# Collect the clumped instruments and apply the plan's source acceptance criterion
 # (at least 10 independent genome-wide-significant instruments with F >= 10). Uses only exposure data.
 # Run from the project root after clump_exposures.sh.
 
@@ -24,4 +24,4 @@ for (code in c("MCP", "INS", "MDD")) {
 tab <- do.call(rbind, rows)
 write.csv(tab, file.path(res_dir, "instrument_counts.csv"), row.names = FALSE)
 print(tab)
-cat("\nAcceptance criterion (plan): at least 10 independent genome-wide-significant instruments with F >= 10.\n")
+cat("\nAcceptance criterion: at least 10 independent genome-wide-significant instruments with F >= 10.\n")

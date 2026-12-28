@@ -1,0 +1,5 @@
+"id.exposure","id.outcome","outcome","exposure","method","nsnp","b","se","pval"
+"FM","INS","Insomnia","Fibromyalgia","Inverse variance weighted",10,0.318299320957169,0.0487500772758633,6.6119044034198e-11
+"FM","INS","Insomnia","Fibromyalgia","MR Egger",10,0.384151905736878,0.243159704250949,0.152799437921665
+"FM","INS","Insomnia","Fibromyalgia","Weighted median",10,0.26271334915336,0.0529432592100266,6.97106409096244e-07
+"FM","INS","Insomnia","Fibromyalgia","Weighted mode",10,0.236414125961839,0.0710367121415102,0.00882636249112892

@@ -1,6 +1,6 @@
-# Phase 2, step 1: reproduce the fibromyalgia SNP heritability with GenomicSEM.
+# Reproduce the fibromyalgia SNP heritability with GenomicSEM.
 
-# The paper reports an observed-scale SNP heritability of 10.4% (95% CI 9.8-11)
+# The paper reports an observed scale SNP heritability of 10.4% (95% CI 9.8-11)
 # from stratified LD score regression with a 52 annotation baseline model. The univariate LDSC
 # used here (single LD score) is a different model
 

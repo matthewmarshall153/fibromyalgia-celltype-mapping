@@ -1,0 +1,5 @@
+"id.exposure","id.outcome","outcome","exposure","method","nsnp","b","se","pval"
+"FM","FGD","Depression (FinnGen)","Fibromyalgia","Inverse variance weighted",9,0.23850411397797,0.0584724626139068,4.5246677454942e-05
+"FM","FGD","Depression (FinnGen)","Fibromyalgia","MR Egger",9,0.280715015417739,0.257143091724596,0.311121595385403
+"FM","FGD","Depression (FinnGen)","Fibromyalgia","Weighted median",9,0.230644212144815,0.0647951201597029,0.000371430945156867
+"FM","FGD","Depression (FinnGen)","Fibromyalgia","Weighted mode",9,0.227645826874267,0.0898290884380549,0.0350250533614326

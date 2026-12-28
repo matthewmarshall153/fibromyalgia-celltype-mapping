@@ -1,5 +1,5 @@
-# Phase 2, milestone 2: genetic correlations between fibromyalgia and five FinnGen endpoints.
-# Run from the project root. Needs milestone 1 to have been run (it downloads the LD scores).
+# Genetic correlations between fibromyalgia and five FinnGen endpoints.
+# Run from the project root. 
 #
 # Fibromyalgia file: GCST90838609 (European, leave-FinnGen-out), so the fibromyalgia and FinnGen
 # GWASs share no participants -- the same design the paper used for its correlations.
@@ -30,7 +30,7 @@ if (is.na(hm3_file)) stop("Run 01_fibro_h2.R first (it downloads the LD scores a
 ld_dir   <- paste0(dirname(normalizePath(hm3_file)), "/")
 hm3_snps <- fread(hm3_file)$SNP
 
-# ---- 1. Prepare every file (HapMap3 SNPs only) ------------------------------------------------
+# 1. Prepare every file (HapMap3 SNPs only) 
 stopifnot(file.exists(fibro_in))
 fm_prep <- file.path(munge_dir, "FM_LFO_prepared.txt")
 if (!file.exists(fm_prep)) {
@@ -55,7 +55,7 @@ for (i in seq_len(nrow(endpoints))) {
   prepped[e$code] <- dst
 }
 
-# ---- 2. munge all traits ------------------------------------------------------------------------
+# 2. munge all traits
 trait_names <- names(prepped)
 old_wd <- setwd(munge_dir)           # munge writes <trait>.sumstats.gz into the working directory
 tryCatch(
@@ -64,7 +64,7 @@ tryCatch(
   finally = setwd(old_wd))
 sumstats <- normalizePath(file.path(munge_dir, paste0(trait_names, ".sumstats.gz")))
 
-# ---- 3. multivariate LD score regression ----------------------------------------------------------
+# 3. multivariate LD score regression 
 # Observed-scale (no prevalence conversion): genetic correlations do not depend on that scale.
 k <- length(trait_names)
 ld_out <- ldsc(traits = sumstats, sample.prev = rep(NA, k), population.prev = rep(NA, k),
@@ -79,7 +79,7 @@ res <- res[order(-res$rg), ]
 write.csv(res, file.path(res_dir, "genetic_correlations_finngen.csv"), row.names = FALSE)
 print(res[, c("label", "rg", "se", "p", "paper_rg", "h2_trait", "significant")], digits = 3)
 
-# ---- 4. forest plot ---------------------------------------------------------------------------------
+# 4. forest plot 
 plot_df <- res
 plot_df$label <- factor(plot_df$label, levels = rev(plot_df$label))
 p <- ggplot(plot_df, aes(y = label)) +
