@@ -46,7 +46,7 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 
 - No glial, vascular or immune cell type shows enrichment at default settings (all P \> 0.2 by both methods).
 - The dentate gyrus does not stand out (P = 0.58 by gene sets, 0.093 by continuous specificity).
-- The top-10% gene-set method gives no Bonferroni-significant result at any level. Its results are consistent in direction but weaker.
+- The top 10% gene set method gives no Bonferroni-significant result at any level. Its results are consistent in direction but weaker.
 
 ### Robustness checks
 
@@ -70,8 +70,8 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 - The atlas has effectively three donors (a fourth contributes 2% of nuclei), and sampling is confounded with brain region.
 - The atlas is brain only. It has no enteric or peripheral sensory neurons, so the paper's second strongest signal (enteric neurons) cannot be tested.
 - European only GWAS; case status is defined by ICD code.
-- At the default 10% gene-set fraction, only the continuous-specificity method reaches Bonferroni significance, and the gene-set method is sensitive to the top gene fraction.
-- Several choices were made after viewing results (the donor-balance threshold; reading the top-fraction checks). These are labelled as post-hoc robustness checks in the scripts and are not confirmatory tests.
+- At the default 10% gene set fraction, only the continuous specificity method reaches Bonferroni significance, and the gene set method is sensitive to the top gene fraction.
+- Several choices were made after viewing results (the donor-balance threshold; reading the top fraction checks). These are labelled as post-hoc robustness checks in the scripts and are not confirmatory tests.
 - The reference panel includes 633 samples, probably including related individuals, which can slightly distort LD estimates.
 - Results from MAGMA and LDSC-SEG (the paper's method) are not directly comparable.
 
