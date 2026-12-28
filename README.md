@@ -73,11 +73,11 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 - The reference panel includes 633 samples, probably including related individuals, which can slightly distort LD estimates.
 - Results from MAGMA and LDSC-SEG (the paper's method) are not directly comparable.
 
-## What came next:
+## What came next: Phase 2
 
 This analysis localizes the fibromyalgia signal to neuronal cell types, which points to central nervous system biology. It cannot say *what that signal is shared with*. The source GWAS reports strong genetic correlations with pain, psychiatric and gastrointestinal traits, and raises that the overlap reflects a shared central vulnerability or effects that arrive secondarily through comorbidities such as obesity.
 
-I decided to try to investigate this with a second [Phase](phase2_pleiotropy/README.md) takes that question on using public summary statistics: genetic correlations with the traits the paper reports plus multisite chronic pain and BMI, then Mendelian randomization in both directions and multivariable Mendelian randomization. In brief, fibromyalgia's overlap with pain, mood and sleep traits runs in both directions, which fits shared genetic liability better than one way causation, and BMI's association does not survive conditioning on multisite chronic pain.
+A second [phase](phase2_pleiotropy/README.md) takes that question on using public summary statistics: genetic correlations with the traits the paper reports plus multisite chronic pain and BMI, then Mendelian randomization in both directions and multivariable Mendelian randomization. In brief, fibromyalgia's overlap with pain, mood and sleep traits runs in both directions, which fits shared genetic liability better than one way causation, and BMI's association does not survive conditioning on multisite chronic pain.
 
 ## Reproducing
 
@@ -102,5 +102,5 @@ The MAGMA commands (annotation, chromosome batched gene analysis, enrichment, an
 ## References
 
 - Kerrebijn I, et al. The genetic architecture of fibromyalgia across 2.5 million individuals. *Nat Med* 32, 3060-3070 (2026).
-- Siletti K, et al. Transcriptomic diversity of cell types across the adult human brain. 2023.
+- Siletti K, et al. Transcriptomic diversity of cell types across the adult human brain. *Science* 382(6667), eadd7046 (2023).
 - de Leeuw C, et al. MAGMA: generalized gene-set analysis of GWAS data. *PLoS Comput Biol* 11(4): e1004219 (2015).
