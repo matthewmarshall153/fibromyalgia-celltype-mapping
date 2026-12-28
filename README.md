@@ -50,12 +50,14 @@ This project repeats the cell type analysis with a human single-nucleus atlas an
 
 ### Robustness checks
 
+![Robustness checks](results/figures/robustness_heatmap.png)
+
 | Check | Outcome |
 |-------------------------|-----------------------------------------------|
 | Remove the strongest locus (61 genes at chr3:49-51 Mb) | Same cell types significant |
 | Restrict to donor balanced cell types (top donor share at most 0.5, 0.6, 0.8) | Four CGE interneuron clusters significant at every threshold; other significant clusters vary with the threshold |
 | Vary the gene-set fraction (5%, 10%, 20%) | Which neuron type ranks first changes with the fraction; deep layer intratelencephalic and LAMP5-LHX6/Chandelier neurons stay in the top six every time; at 20%, midbrain-derived inhibitory (supercluster) and a donor balanced deep layer intratelencephalic cluster pass Bonferroni (a second, donor dominated cluster also passes) |
-| Condition on pan-neuronal expression | No supercluster passes, but the same neuronal types still lead; three CGE interneuron clusters (279, 289, 288) remain significant (P = 4.6e-6, 8.2e-6, 8.7e-5) |
+| Condition on pan-neuronal expression | No supercluster passes, but the same neuronal types still lead; three CGE interneuron clusters (CGE_278, CGE_288, CGE_287) remain significant (P = 4.6e-6, 8.2e-6, 8.7e-5) |
 
 ### Conclusions
 
@@ -96,6 +98,7 @@ Software setup: `conda env create -f environment.yml`. MAGMA's license forbids r
 | `08_summarise_enrichment.py` | Annotate results, multiple testing correction, figures |
 | `09_characterise_clusters.py`, `10_donor_balance.py` | Marker genes and donor composition; donor balanced analysis |
 | `11_add_pan_neuronal_covariate.py`, `12_summarise_conditional.py` | Conditional analysis on pan-neuronal expression |
+| `13_figure_robustness.py` | Summary figure of the robustness checks |
 
 The MAGMA commands (annotation, chromosome batched gene analysis, enrichment, and the robustness runs) are collected in `scripts/run_magma.sh`. Run it after the input preparation scripts (`05`, `07`, and `11` for the conditional run); `bash scripts/run_magma.sh <step>` runs a single step. The script was reconstructed from the shell history of the original run and uses the same options. It expects the MAGMA binary at `tools/magma/magma`.
 
