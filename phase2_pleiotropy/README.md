@@ -164,7 +164,7 @@ Conditional F-statistics: BMI 11.7, pain 3.1, insomnia 2.3.
 The plan was frozen before MR (tag `plan-v1`). Changes after that, each written before the step it concerns was run, are in the plan's "Deviations and clarifications": the multivariable MR design (depression excluded), the Steiger case count approximation, and the BMI reverse-MR proxies.
 
 ## Use of AI assistance
-I used Claude (Anthropic) to help plan the analysis and to write code and documentation. I ran the analyses, reviewed the outputs and am responsible for the results and any errors.
+I used Claude to help plan the analysis and to write code. I ran the analyses, reviewed the outputs and am responsible for the results and any errors.
 
 ## References
 - Kerrebijn et al. *Nat Med* 32, 3060-3070 (2026): fibromyalgia GWAS.
