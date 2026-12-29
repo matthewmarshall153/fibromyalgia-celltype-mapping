@@ -102,8 +102,10 @@ Software setup: `conda env create -f environment.yml`. MAGMA's license forbids r
 
 The MAGMA commands (annotation, chromosome batched gene analysis, enrichment, and the robustness runs) are collected in `scripts/run_magma.sh`. Run it after the input preparation scripts (`05`, `07`, and `11` for the conditional run); `bash scripts/run_magma.sh <step>` runs a single step. The script was reconstructed from the shell history of the original run and uses the same options. It expects the MAGMA binary at `tools/magma/magma`.
 
-## References
+## Use of AI assistance
+I used Claude to help plan the analysis and to write code. I ran the analyses, reviewed the outputs and am responsible for the results and any errors.
 
+## References
 - Kerrebijn I, et al. The genetic architecture of fibromyalgia across 2.5 million individuals. *Nat Med* 32, 3060-3070 (2026).
 - Siletti K, et al. Transcriptomic diversity of cell types across the adult human brain. *Science* 382(6667), eadd7046 (2023).
 - de Leeuw C, et al. MAGMA: generalized gene-set analysis of GWAS data. *PLoS Comput Biol* 11(4): e1004219 (2015).
